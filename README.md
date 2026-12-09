@@ -1,21 +1,13 @@
-<<<<<<< HEAD
-# fitpulse
+Fitpulse: A fitness tracker mobile application
 
-A new Flutter project.
 
-## Getting Started
+Fitpulse is a mobile application built with flutter that tracks one's fitness activity, acts as a virtual coach that recommends exercises per muscle and guides the trainer on doing them. 
 
-This project is a starting point for a Flutter application.
+In week 1 of development I designed:
+1) The core UI including the Home page and Workouts page.
+2) The workouts weekly tracker system.
+3) A workout class to define different workouts without having to rewrite big blocks of code over and over again.
+4) A navigation bar that allows the user to navigate between the home and workouts pages.
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-=======
-# Fitpulse
-A fitness tracking mobile application built with flutter
->>>>>>> 3ff2c7f0e735e4a2273cc232b73e787235a79975
+While a decent UI design is provided in the app, it could be perhaps improved by adding animations, gradients, different colors etc...
+Thus, I'm planning to do so after finishing the app's MVP.
