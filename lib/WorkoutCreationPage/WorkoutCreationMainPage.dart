@@ -33,6 +33,7 @@ class _WorkoutcreationmainpageState extends State<Workoutcreationmainpage> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       home: Scaffold(
         backgroundColor: const Color.fromARGB(255, 221, 250, 221),
         body: Container(

@@ -30,18 +30,17 @@ class UserWeeklyProgressWidget extends StatelessWidget { // the data you will se
                       strokeWidth: 10,
 
                       // Calculates the completed workout ratio against the weekly goal of 5.
-                      value:
-                          Prototypeworkouts.finished_workouts.length
+                      value: Prototypeworkouts.workouts.length == 0?  0 : Prototypeworkouts.finished_workouts.length
                               .toDouble() /
                           Prototypeworkouts.workouts.length,
+                          
                       backgroundColor: Colors.grey,
                       color: Colors.purple,
                     ),
                   ),
 
                   // Displays the number of completed workouts out of the weekly goal.
-                  Text(
-                    "${Prototypeworkouts.finished_workouts.length}/${Prototypeworkouts.workouts.length}",
+                  Text(Prototypeworkouts.workouts.length == 0 ? "0/0" : "${Prototypeworkouts.finished_workouts.length}/${Prototypeworkouts.workouts.length}",
                     style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w900,
