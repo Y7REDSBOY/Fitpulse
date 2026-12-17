@@ -1,5 +1,6 @@
-
 import 'package:fitpulse/HomePageWidgets/HomePage.dart';
+import 'package:fitpulse/NonWidgetClassesAndEnums/CurrentPageClass.dart';
+import 'package:fitpulse/WorkoutCreationPage/WorkoutCreationMainPage.dart';
 import 'package:fitpulse/WorkoutPageWidgets/WourkoutPage.dart';
 import 'package:flutter/material.dart';
 
@@ -15,49 +16,73 @@ class FitPulseApp extends StatefulWidget {
 }
 
 class _FitPulseAppState extends State<FitPulseApp> {
+  // Keeps track of the currently selected navigation tab
+  Widget? FloatingActionButtonWidget;
 
-  // Keeps track of the currently selected navigation tab.
-  int selectedIndex = 0;
+  int AppbarCurrentIndex = Currentpageclass.currentPageIndex;
+
+  BottomNavigationBar? bottom_navigation_bar;
 
   @override
   Widget build(BuildContext context) {
-
     // Stores the main pages displayed through the bottom navigation bar.
-    List<Widget> pages = [
-      Homepage(),
-      Wourkoutspage(),
-    ];
+    List<Widget> pages = [Homepage(true), Wourkoutspage()];
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        backgroundColor: const Color.fromARGB(255, 221, 250, 221),
+      home: Builder(
+        builder: (context) {
+          if (Currentpageclass.currentPageIndex != 1 &&
+              Currentpageclass.currentPageIndex != 0) {
+            bottom_navigation_bar = null;
+          } else {
+            bottom_navigation_bar = BottomNavigationBar(
+              currentIndex: AppbarCurrentIndex,
 
-        // Displays the page corresponding to the selected navigation tab.
-        body: pages[selectedIndex],
+              // Updates the selected tab and rebuilds the UI.
+              onTap: (index) {
+                setState(() {
+                  AppbarCurrentIndex = index;
+                  Currentpageclass.currentPageIndex = AppbarCurrentIndex;
+                });
+              },
 
-        bottomNavigationBar: BottomNavigationBar(
-          currentIndex: selectedIndex,
+              // Defines the available navigation tabs.
+              items: const [
+                BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.sports),
+                  label: "Workouts",
+                ),
+              ],
+            );
+          }
 
-          // Updates the selected tab and rebuilds the UI.
-          onTap: (index) {
-            setState(() {
-              selectedIndex = index;
-            });
-          },
+          if (Currentpageclass.currentPageIndex == 0) {
+            FloatingActionButtonWidget = FloatingActionButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => Workoutcreationmainpage(),
+                  ),
+                );
+              },
+              child: Icon(Icons.add),
+            );
+          } else {
+            FloatingActionButtonWidget = null;
+          }
+          return Scaffold(
+            backgroundColor: const Color.fromARGB(255, 221, 250, 221),
 
-          // Defines the available navigation tabs.
-          items: const [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home),
-              label: "Home",
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.sports),
-              label: "Workouts",
-            ),
-          ],
-        ),
+            // Displays the page corresponding to the selected navigation tab.
+            body: pages[Currentpageclass.currentPageIndex],
+
+            bottomNavigationBar: bottom_navigation_bar,
+            floatingActionButton: FloatingActionButtonWidget,
+          );
+        },
       ),
     );
   }

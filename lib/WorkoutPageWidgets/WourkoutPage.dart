@@ -1,6 +1,7 @@
 import 'package:fitpulse/NonWidgetClassesAndEnums/PrototypeWorkouts.dart';
 import 'package:fitpulse/NonWidgetClassesAndEnums/WorkoutClass.dart';
 import 'package:fitpulse/WorkOutCard.dart';
+import 'package:fitpulse/WorkoutCreationPage/ImagePickerWidget.dart';
 import 'package:flutter/material.dart';
 
 class Wourkoutspage extends StatelessWidget {
@@ -27,6 +28,7 @@ class Wourkoutspage extends StatelessWidget {
                         child:  Workoutcard(current_workout));
                     },
                   ),
+
         ],
       ),
     );

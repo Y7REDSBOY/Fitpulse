@@ -33,7 +33,7 @@ class UserWeeklyProgressWidget extends StatelessWidget { // the data you will se
                       value:
                           Prototypeworkouts.finished_workouts.length
                               .toDouble() /
-                          5,
+                          Prototypeworkouts.workouts.length,
                       backgroundColor: Colors.grey,
                       color: Colors.purple,
                     ),
@@ -41,7 +41,7 @@ class UserWeeklyProgressWidget extends StatelessWidget { // the data you will se
 
                   // Displays the number of completed workouts out of the weekly goal.
                   Text(
-                    "${Prototypeworkouts.finished_workouts.length}/5",
+                    "${Prototypeworkouts.finished_workouts.length}/${Prototypeworkouts.workouts.length}",
                     style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w900,

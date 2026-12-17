@@ -1,4 +1,5 @@
 import 'package:fitpulse/NonWidgetClassesAndEnums/WorkoutClass.dart';
+import 'package:fitpulse/WorkoOutDetailsPage/WorkuoutDetailsPage.dart';
 import 'package:flutter/material.dart';
 
 class Workoutcard extends StatelessWidget {
@@ -13,12 +14,19 @@ class Workoutcard extends StatelessWidget {
         borderRadius: BorderRadius.circular(15),
       ),
       child: MaterialButton(
-        onPressed: () {},
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => Workuoutdetailspage(current_workout),
+            ),
+          );
+        },
         child: Padding(
           padding: EdgeInsets.all(10),
           child: Row(
             children: [
-              current_workout.workoutIcon,
+              Image.file(current_workout.workoutImageFile, height: 75, width: 90,),
               SizedBox(width: 30),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
